@@ -1,0 +1,17 @@
+/* showa-print-layer tokens. Use these variables; do not hard-code conflicting colors. */
+:root {
+  --paper: #F1E6C8;
+  --paper-2: #E8D9B0;
+  --paper-white: #F7F1DE;
+  --ink: #1C1612;
+  --ink-2: #3F372F;
+  --shu: #B42B2B;
+  --shu-dark: #722432;
+  --ao: #2F5E55;
+  --ao-pale: #D3E0D6;
+  --kin: #C6A15B;
+  --sakura: #D98B86;
+  --pad: 112px;
+  --safe: 56px;
+  --ff-display: "Noto Serif CJK SC", "Source Han Serif CN", "Source Han Serif SC", "Songti SC", serif;
+}

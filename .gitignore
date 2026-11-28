@@ -1,0 +1,11 @@
+.DS_Store
+Thumbs.db
+out/
+dist/
+node_modules/
+.venv/
+*.pyc
+__pycache__/
+
+# local raster previews of SVG examples
+examples/preview-png/
