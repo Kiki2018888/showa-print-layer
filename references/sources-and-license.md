@@ -2,13 +2,13 @@
 
 本包的原创规范、脚本、令牌和示例按 MIT 许可发布。重新分发时请保留 [LICENSE](../LICENSE) 与 [NOTICE.md](../NOTICE.md)。[MIT 许可全文](../LICENSE)
 
-## 这是什么，不是什么
+## 包内内容
 
-本包提供的是可执行的视觉语法：色值、字阶、安全区、纹样几何、装裱、剪辑拍号、验收门和禁令。它不是素材包，不包含他人的图像、角色、音乐、商标或字体文件，也不授权任何人去复刻受版权保护的作品。
+本包提供色值、字阶、安全区、纹样几何、装裱、剪辑拍号和验收规则，以及配套的原创人物、示例与音效。随包字体的来源与许可见本页「字体」。
 
 ## 方法学致谢
 
-本技能的方法学受到 20 世纪末至 21 世纪初日本印刷图形、平面设计入画、以及新房／SHAFT 一系「把字当作画面层」的演出方法启发。本技能与原作权利方无关，禁止复刻受版权保护的角色、标题字与镜头。
+本技能的方法学受日本印刷图形与平面设计入画手法启发。本技能与任何商业作品的权利方无关，禁止复刻受版权保护的角色、标题字与镜头。
 
 这里致谢的是可以迁移的方法：把一帧先当成平面设计、把排印当作分镜层、用少色硬色和装裱来控制语气。它不授权模仿具体镜头，也不把任何工作室或权利人列为合作方、赞助方或默认风格名。
 
@@ -20,18 +20,20 @@
 
 ## 字体
 
-示例 SVG 与预览页通过 CSS / SVG 的 `font-family` 引用本机字体，不随包分发字体文件。
+`fonts/print-serif-{400,600,900}.woff` 是 Noto Serif CJK SC（Regular / SemiBold / Black）按 GB2312 全集 + 常用符号裁出的子集，由 `scripts/make-fonts.py` 生成，按 SIL Open Font License 1.1 随包分发（全文见 [fonts/OFL.txt](../fonts/OFL.txt)）。页面通过 CSS 字体族 Print Serif 引用这些字体。安装 FontTools 后，构建脚本可按每部片的实际用字进一步裁剪并嵌入 HTML。
 
-- 思源宋体、思源黑体、Noto Serif CJK：SIL Open Font License 1.1。[思源宋体](https://github.com/adobe-fonts/source-han-serif) · [思源黑体](https://github.com/adobe-fonts/source-han-sans)
-- 预览时若本机没有上述字体，浏览器会回退到其他宋体或衬线体，样张的字重与字面可能不一致。成品出片前应安装获授权的字重。
+- 上游：[Noto CJK](https://github.com/notofonts/noto-cjk) · [思源宋体](https://github.com/adobe-fonts/source-han-serif)
+- 字体许可独立于本包的 MIT 许可。
 
-字体许可独立于本包的 MIT 许可。请遵守字体作者的条款。
+## 人物与声音
+
+`assets/people.js` 中的三个人物（小萤、先生、婆婆）与 `scripts/lib/audio.mjs` 的全部音效都是本包原创，代码生成，随 MIT 许可发布。
 
 ## 与「其其说」其他公开技能的关系
 
 本技能可与下列公开项目并列使用，但彼此不是滤镜关系：
 
-- [pelican-era-skills](https://github.com/Kiki2018888/pelican-era-skills)：时代画风与 `scene.draw(p,t)` 播放器。本方法若接入该播放器，应作为独立画风实现。
+- [pelican-era-skills](https://github.com/Kiki2018888/pelican-era-skills)：时代画风合集。本技能 v2 自带引擎，不依赖它。
 - [science-video-art-styles](https://github.com/Kiki2018888/science-video-art-styles)：十四套视频美术圣经。本方法的令牌可以映射到那一套语义变量，但不要用其中已有的主题（如孔版、默片式粗野或冷银警戒）来顶替本色板。
 - [science-motion-skills](https://github.com/Kiki2018888/science-motion-skills)：科普动效库。图解动画可以按那些技能渲染后，再按本方法的装裱与三拍模型剪进时间轴。
 

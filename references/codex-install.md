@@ -26,6 +26,8 @@ cp -R /path/to/showa-print-layer .agents/skills/showa-print-layer
 ├── LICENSE
 ├── NOTICE.md
 ├── tokens.json
+├── assets/
+├── fonts/
 ├── examples/
 ├── references/
 └── scripts/
@@ -47,4 +49,9 @@ git clone https://github.com/Kiki2018888/showa-print-layer.git "$HOME/.agents/sk
 
 也可以下载 ZIP，解压后将含有 `SKILL.md` 的文件夹改名为 `showa-print-layer`，再放到上述位置。
 
-成品画面需要本机或离线包装中的思源宋体（或等价粗明朝）。仅查看 `examples/preview.html` 时，有任意衬线字体即可预览结构，但字重可能不准。
+字体已随包附带，无需安装。出片还需要 Node 18+、FFmpeg、Playwright + Chrome/Chromium；可选 `pip install fonttools` 让 HTML 更小。装好后先跑一遍参考片确认环境：
+
+```sh
+node scripts/build.mjs --story examples/ep00-correlation/film.js --out out/ep00.html
+node scripts/check.mjs --html out/ep00.html --out out/check
+```

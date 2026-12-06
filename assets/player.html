@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>昭和图形</title>
+<style>
+@@FONTS@@
+* { box-sizing: border-box; }
+body { margin: 0; background: #2a241f; color: #F1E6C8; font: 15px/1.4 'Print Serif', serif; }
+main { min-height: 100dvh; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+#stage { display: block; margin: auto; width: min(100vw, calc((100dvh - 90px) * var(--ratio))); aspect-ratio: var(--ratio); background: #F1E6C8; }
+nav { display: grid; grid-template-columns: auto 1fr auto auto; gap: 12px; align-items: center; width: min(1100px, 100%); margin: 10px auto 18px; padding: 0 16px; }
+button, select { background: #3F372F; color: #F1E6C8; border: 1px solid #722432; padding: 6px 10px; font: inherit; }
+#seekbar { width: 100%; accent-color: #B42B2B; }
+#position { font-variant-numeric: tabular-nums; color: #E8D9B0; }
+body[data-capture] nav { display: none; }
+body[data-capture] main { display: block; }
+body[data-capture] #stage { width: 100vw; height: 100vh; }
+#notice { color: #ff8a80; padding: 12px; white-space: pre-wrap; }
+</style>
+<main>
+  <svg id="stage" xmlns="http://www.w3.org/2000/svg" style="--ratio:16/9"></svg>
+  <nav><button id="play" type="button">播放</button><input id="seekbar" type="range" min="0" step="0.001" value="0" aria-label="时间轴"><output id="position"></output><select id="beats" aria-label="跳到某一拍"></select></nav>
+</main>
+<p id="notice" hidden></p>
+<script>window.addEventListener('error', e => { window.__error = e.message; const n = document.getElementById('notice'); n.hidden = false; n.textContent = e.message; });</script>
+<script>window.PRINT_CHARSET = @@CHARSET@@;</script>
+<script>
+@@KIT@@
+</script>
+<script>
+@@PEOPLE@@
+</script>
+<script>
+@@STORY@@
+</script>
+<script>
+document.fonts.load("900 40px 'Print Serif'").then(() => Print.mount()).catch(e => { window.__error = e.message; throw e; });
+</script>
+</html>

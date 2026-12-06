@@ -1,6 +1,6 @@
 # 昭和图形
 
-给 Codex、Claude、Cursor 等助手使用的便携美术技能。用和纸、少色硬色、粗明朝排印和装裱图解，把已写好的台词做成可验收的分镜与画面。每一镜先当作印刷品设计，再放进时间轴。
+给 Codex、Claude、Cursor 等助手使用的讲解短片技能。用和纸、少色硬色、粗明朝排印、传统纹样装裱和三个原创平涂人物，把已写好的台词做成「议论 → 钉死卡 → 短反应」节奏的 MP4。v2 自带引擎、字体、人物、音效和自动验收：助手只写一个 `film.js`，用组件拼画面，不自己画、不自己调色。
 
 **英文 id：`showa-print-layer`**  
 中文展示名：**昭和图形**
@@ -17,9 +17,8 @@
 
 - 不是任何商业动画、漫画的官方或同人皮肤，也不提供角色、标题字、截图或音乐。
 - 不是「给现成画面套一层旧纸滤镜」。滤镜不能代替色板、字阶、装裱和剪辑语法。
-- 不是 `pelican-era-film` 二十种时代画风中的某一场。不要用浮世绘、默片或示波器冒充本方法。若在同一播放器里使用，应作为独立的 `showa_print_layer` 画风实现，而不是去改某个已有 ID。
 
-本技能的方法学受到 20 世纪末至 21 世纪初日本印刷图形、平面设计入画、以及新房／SHAFT 一系「把字当作画面层」的演出方法启发。本技能与原作权利方无关，禁止复刻受版权保护的角色、标题字与镜头。
+本技能的方法学受日本印刷图形与平面设计入画手法启发。本技能与任何商业作品的权利方无关，禁止复刻受版权保护的角色、标题字与镜头。
 
 ## 铁律（速览）
 
@@ -48,34 +47,50 @@ cp -R /path/to/showa-print-layer "$HOME/.agents/skills/showa-print-layer"
 
 其他安装位置与常见变体见 [references/codex-install.md](references/codex-install.md)。
 
-制作画面需要可商用的思源宋体系列（或等价格的粗明朝）；本包不附带字体文件。观看 [examples](examples) 中的 SVG 与 `preview.html` 只需浏览器。
+出片需要：Node 18+、FFmpeg、Playwright + Chrome/Chromium（`npm i -g playwright`）；可选 Python + `pip install fonttools`（按片裁字体，HTML 从约 16 MB 降到 1 MB 以内）。字体已随包附带（Noto Serif CJK SC 子集，OFL）。
+
+```sh
+node scripts/build.mjs  --story examples/ep00-correlation/film.js --out out/ep00.html
+node scripts/check.mjs  --html out/ep00.html --out out/check
+node scripts/render.mjs --html out/ep00.html --out out/ep00.mp4
+```
 
 ## 在助手里怎么用
 
 在技能列表中选中 **昭和图形**，或在提示词里写 `$showa-print-layer`。动作、画幅和刊名都可以换，但不要要求它去复刻某一受版权保护的角色或标题字。
 
-> 用 $showa-print-layer 给下面这段台词做分镜。先按原词做节拍表，再为每一镜指定装裱类型、主强调色（朱红或浊青）和文字层。默认横屏 1920×1080。刊名叫「其其说」，印章用字「其」。不要改台词。
+> 用 $showa-print-layer 把下面这段台词做成 30 秒讲解视频。先写节拍表，再写 film.js，check 错误为 0 后渲染 MP4。刊名叫「其其说」，印章用字「其」。不要改台词。
 
-> 用 $showa-print-layer 画一张钉死卡：竖排「因果」，两侧朱红栏线，右下角圆形「辨」印，底用低透明度青海波。输出 SVG。
+> 用 $showa-print-layer 做竖屏版，配音是 vo.wav，讲解交给先生，小萤提问。
 
-写代码动画时，可按 [references/code-contract.md](references/code-contract.md) 把令牌接到 `scene.draw(p,t)`、锚点验收和 `window.__seek(t)`。这是可选执行轨道，本技能不绑死单一引擎。
+组件与人物的全部参数见 [references/api.md](references/api.md)；助手最容易跑偏的地方见 [references/anti-drift.md](references/anti-drift.md)。
 
 ## 目录
 
 ```text
 showa-print-layer/
-├── SKILL.md
-├── README.md
-├── LICENSE
-├── NOTICE.md
+├── SKILL.md                  默认值表 + 五步工作流 + API 速查
+├── assets/
+│   ├── print-kit.js          引擎：拍、装裱、纹样、排印、图解、色场切断
+│   ├── people.js             三个原创平涂人物（只许挑，不许画）
+│   ├── player.html           离线播放器模板
+│   └── tokens.css            CSS 令牌（给别的工具用）
+├── fonts/                    Print Serif = Noto Serif CJK SC 子集（OFL）
+├── scripts/
+│   ├── build.mjs             film.js → 离线 HTML（按片裁字体）
+│   ├── check.mjs             自动验收 → report.md + contact-sheet.png
+│   ├── render.mjs            逐帧 → MP4（音效、可选配音）
+│   ├── make-fonts.py         重新生成字体子集
+│   └── lib/                  播放器启动、音效合成
+├── examples/                 人物表 cast-sheet.jpg；参考片 ep00「相关不等于因果」（film.js + 横竖联系表）
+├── references/               规范与 API
 ├── tokens.json
-├── examples/                 原创几何与排印样张（不含任何第三方图像）
-├── references/               按需加载的详细规范
-└── scripts/pattern-svg.py    用于重绘示例纹样的脚本
+├── CHANGELOG.md
+├── LICENSE · NOTICE.md
 ```
 
 ## 许可
 
-规范、脚本和原创示例以 MIT 许可发布，可免费使用、修改、分发和商用。重新分发时请保留版权与许可文本，并同时保留 [NOTICE.md](NOTICE.md) 中的方法学说明与禁止复刻条款。
+规范、脚本、人物和原创示例以 MIT 许可发布，可免费使用、修改、分发和商用。重新分发时请保留版权与许可文本，并同时保留 [NOTICE.md](NOTICE.md) 中的方法学说明与禁止复刻条款。
 
-字体由各自发行方授权，不在本 MIT 范围内。传统纹样只提供公共领域的几何语法，由你按规则重绘。详见 [references/sources-and-license.md](references/sources-and-license.md)。
+`fonts/` 中的字体按 SIL OFL 1.1 随包分发，不在本 MIT 范围内。传统纹样只提供公共领域的几何语法，由你按规则重绘。详见 [references/sources-and-license.md](references/sources-and-license.md)。
