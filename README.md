@@ -91,6 +91,8 @@ showa-print-layer/
 
 ## 许可
 
-规范、脚本、人物和原创示例以 MIT 许可发布，可免费使用、修改、分发和商用。重新分发时请保留版权与许可文本，并同时保留 [NOTICE.md](NOTICE.md) 中的方法学说明与禁止复刻条款。
+原创规范、脚本、人物和示例采用 [MIT + NO CLAUDE（MITNC-1.0）](LICENSE) 许可。
 
-`fonts/` 中的字体按 SIL OFL 1.1 随包分发，不在本 MIT 范围内。传统纹样只提供公共领域的几何语法，由你按规则重绘。详见 [references/sources-and-license.md](references/sources-and-license.md)。
+该许可不向 Anthropic 及第 2 条列明的其他主体授权。再分发时须保留版权和许可声明，衍生作品也须遵守第 2 条。请一并保留 [NOTICE.md](NOTICE.md) 中的方法学说明与禁止复刻条款。
+
+`fonts/` 中的字体按 SIL OFL 1.1 随包分发，不在 MITNC-1.0 授权范围内。传统纹样只提供公共领域的几何语法，由你按规则重绘。详见 [references/sources-and-license.md](references/sources-and-license.md)。

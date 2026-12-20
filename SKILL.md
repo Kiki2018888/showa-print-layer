@@ -1,7 +1,7 @@
 ---
 name: showa-print-layer
 description: 昭和图形——用和纸、少色硬色、粗明朝排印、传统纹样装裱和原创平涂半身人物，把科普或评论台词做成「议论→钉死卡→短反应」节奏的讲解短片，输出离线 HTML 与带音效的 MP4（默认横屏 16:9，也支持竖屏 9:16）。用户要昭和风、印刷品风、刊物风、和纸纹样风的讲解视频，或点名昭和图形 / showa-print-layer 时使用。不用于写实三维、现代 UI 或需要连续运镜的题材。
-license: MIT
+license: LicenseRef-MITNC-1.0
 metadata:
   version: "2.0.0"
   zh_name: 昭和图形

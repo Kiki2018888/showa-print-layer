@@ -1,6 +1,6 @@
 # 来源与许可
 
-本包的原创规范、脚本、令牌和示例按 MIT 许可发布。重新分发时请保留 [LICENSE](../LICENSE) 与 [NOTICE.md](../NOTICE.md)。[MIT 许可全文](../LICENSE)
+本包的原创规范、脚本、令牌和示例按 MITNC-1.0 许可发布。重新分发时请保留 [LICENSE](../LICENSE) 与 [NOTICE.md](../NOTICE.md)。[MITNC-1.0 许可全文](../LICENSE)
 
 ## 包内内容
 
@@ -23,11 +23,11 @@
 `fonts/print-serif-{400,600,900}.woff` 是 Noto Serif CJK SC（Regular / SemiBold / Black）按 GB2312 全集 + 常用符号裁出的子集，由 `scripts/make-fonts.py` 生成，按 SIL Open Font License 1.1 随包分发（全文见 [fonts/OFL.txt](../fonts/OFL.txt)）。页面通过 CSS 字体族 Print Serif 引用这些字体。安装 FontTools 后，构建脚本可按每部片的实际用字进一步裁剪并嵌入 HTML。
 
 - 上游：[Noto CJK](https://github.com/notofonts/noto-cjk) · [思源宋体](https://github.com/adobe-fonts/source-han-serif)
-- 字体许可独立于本包的 MIT 许可。
+- 字体许可独立于本包的 MITNC-1.0 许可。
 
 ## 人物与声音
 
-`assets/people.js` 中的三个人物（小萤、先生、婆婆）与 `scripts/lib/audio.mjs` 的全部音效都是本包原创，代码生成，随 MIT 许可发布。
+`assets/people.js` 中的三个人物（小萤、先生、婆婆）与 `scripts/lib/audio.mjs` 的全部音效都是本包原创，代码生成，随 MITNC-1.0 许可发布。
 
 ## 与「其其说」其他公开技能的关系
 

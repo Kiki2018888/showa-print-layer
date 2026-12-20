@@ -6,4 +6,4 @@
 
 传统纹样（青海波、麻叶、唐草、市松、鱗、井桁、小纹等）属于公共领域的工艺与图案语法。本包只提供可程序化重绘的几何规则，不描摹任何受版权保护的具体构图。
 
-规范、脚本、人物与原创示例以 [MIT License](LICENSE) 发布。`fonts/` 中的字体是 Noto Serif CJK SC 的子集，按 [SIL Open Font License 1.1](fonts/OFL.txt) 随包分发，不在 MIT 范围内。完整说明见 [references/sources-and-license.md](references/sources-and-license.md)。
+规范、脚本、人物与原创示例以 [MIT + NO CLAUDE（MITNC-1.0）](LICENSE) 许可发布。`fonts/` 中的字体是 Noto Serif CJK SC 的子集，按 [SIL Open Font License 1.1](fonts/OFL.txt) 随包分发，不在 MITNC-1.0 授权范围内。完整说明见 [references/sources-and-license.md](references/sources-and-license.md)。
